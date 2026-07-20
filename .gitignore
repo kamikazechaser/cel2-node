@@ -1,4 +1,7 @@
 shared/
 data/
+proofs/
+archive-data/
+archive-proofs/
 eigenda-data/
 metrics/otel-collector-config.yaml

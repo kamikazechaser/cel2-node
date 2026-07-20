@@ -1,0 +1,18 @@
+[peers.connection_info]
+# Deliberately larger than upstream: 100 outbound + 100 inbound peers.
+max_outbound = 100
+max_inbound = 100
+max_concurrent_outbound_dials = 15
+
+[peers]
+ban_duration = '20m'
+refill_slots_interval = '5s'
+# Custom configs otherwise resolve this to 0s in the pinned build.
+incoming_ip_throttle_duration = '30s'
+trusted_nodes = []
+connect_trusted_nodes_only = false
+
+# [static_files.blocks_per_file]
+# headers = 500_000
+# transactions = 500_000
+# receipts = 500_000

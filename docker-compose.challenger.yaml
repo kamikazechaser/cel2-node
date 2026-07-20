@@ -1,9 +1,11 @@
 services:
   op-succinct-challenger:
-    image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-succinct-challenger:v1
+    image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-succinct-challenger:v2
     restart: unless-stopped
     stop_grace_period: 5m
     env_file: ./op-succinct-challenger.env
+    ports:
+      - "127.0.0.1:9093:9093"
     networks:
       - cel2
 

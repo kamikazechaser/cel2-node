@@ -12,7 +12,7 @@ services:
       - cel2
 
 volumes:
-  vmagent:
+  vmagentdata:
     driver: local
 
 networks:
