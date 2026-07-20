@@ -1,12 +1,7 @@
-cel2.YOURDOMAIN {
-    reverse_proxy op-reth:8545
+{$RPC_DOMAIN} {
+	reverse_proxy op-reth:8545
 }
 
-ws.cel2.YOURDOMAIN {
-    @websockets {
-        header Connection *Upgrade*
-        header Upgrade    websocket
-    }
-
-    reverse_proxy @websockets op-reth:8546
+{$WS_DOMAIN} {
+	reverse_proxy op-reth:8546
 }

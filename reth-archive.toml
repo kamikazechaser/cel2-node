@@ -1,4 +1,4 @@
-# Separate from reth.toml, where celo-reth persists the --full pruning preset.
+# Separate from the full-node template so archive mode has no pruning preset.
 
 [peers.connection_info]
 max_outbound = 100

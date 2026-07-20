@@ -5,9 +5,11 @@ services:
     stop_grace_period: 5m
     entrypoint: /start-op-reth.sh
     env_file: ./op-reth.env
+    environment:
+      OP_RETH__NAT: extip:${PUBLIC_IP:?Set PUBLIC_IP in .env}
     volumes:
       - ./start-op-reth.sh:/start-op-reth.sh:ro
-      - ./reth.toml:/config/reth.toml:rw
+      - ./reth.toml:/config/reth.toml:ro
       - ./data:/reth
       - ./shared:/shared
       - ./proofs:/proofs
@@ -25,6 +27,8 @@ services:
     restart: unless-stopped
     stop_grace_period: 5m
     env_file: ./op-node.env
+    environment:
+      OP_NODE_P2P_ADVERTISE_IP: ${PUBLIC_IP:?Set PUBLIC_IP in .env}
     volumes:
       - ./chains/mainnet:/chainconfig:ro
       - ./shared:/shared
@@ -50,7 +54,25 @@ services:
       - "127.0.0.1:9092:9092"
     networks:
       - cel2
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      RPC_DOMAIN: ${RPC_DOMAIN:?Set RPC_DOMAIN in .env}
+      WS_DOMAIN: ${WS_DOMAIN:?Set WS_DOMAIN in .env}
+    depends_on:
+      op-reth:
+        condition: service_started
+    volumes:
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/data:/data
+      - ./caddy/config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - cel2
 
 networks:
   cel2:
-    external: true
+    name: cel2

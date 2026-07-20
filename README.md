@@ -20,10 +20,11 @@ Snapshot sizes change over time. Confirm current sizes at
 ## Features
 
 - Snapshot-based bootstrap by default (op-reth has no snap sync)
-- Environment configuration plus writable `reth.toml` tuning
+- Environment configuration plus `reth.toml` tuning
 - Metrics enabled on dedicated loopback ports
 - Optional VictoriaMetrics or OpenTelemetry collection
 - Larger execution-layer peer set to prioritize liveness
+- Caddy-managed HTTPS and WebSocket RPC endpoints
 - Separate archive-node and challenger Compose overlays
 
 ## Firewall
@@ -49,12 +50,15 @@ curl -fsSL https://get.docker.com | bash
 git clone https://github.com/grassrootseconomics/cel2-node.git
 cd cel2-node
 
-docker network create cel2
 chmod +x start-op-reth.sh bootstrap.sh
 ./bootstrap.sh
+cp .env.example .env
 
-# Review the mainnet configuration. For production, use reliable L1 execution
-# and beacon endpoints and set OP_RETH__NAT=extip:<public-ip>.
+# Set this node's public IP and RPC domains. Keep .env local to the node.
+vi .env
+
+# Review the shared mainnet configuration. For production, use reliable L1
+# execution and beacon endpoints.
 vi op-reth.env
 vi op-node.env
 vi eigenda-proxy.env
@@ -66,9 +70,9 @@ docker compose up -d
 docker compose logs -f op-reth
 ```
 
-`reth.toml` is intentionally writable because celo-reth persists the selected
-`--full` pruning preset into it during startup. It may normalize the file and
-remove comments.
+At startup, the tracked `reth.toml` template is copied into the writable data
+directory. This lets celo-reth persist its `--full` pruning preset without
+making the Git checkout dirty.
 
 Check synchronization (`false` means synchronized to the current tip):
 
@@ -79,14 +83,18 @@ curl -X POST \
   http://localhost:8545
 ```
 
-To expose RPC through Caddy, update `caddy/Caddyfile`, then run:
+The same Compose project manages op-reth, op-node, EigenDA, Caddy, and the
+`cel2` network:
 
 ```bash
-cd caddy
 docker compose up -d
+docker compose up -d --force-recreate
+docker compose down
 ```
 
-See `metrics/` for the optional VictoriaMetrics and OpenTelemetry collectors.
+Caddy serves the HTTPS and WebSocket domains configured in the node-local
+`.env`. See `metrics/` for optional collectors; they are not part of the main
+Compose project.
 
 ## Archive Node
 

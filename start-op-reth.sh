@@ -61,8 +61,10 @@ if [ "$OP_RETH__PROOFS_HISTORY_ENABLED" = "true" ]; then
   fi
 fi
 
+cp /config/reth.toml "$DATADIR/reth.toml"
+
 exec celo-reth node \
-  --config=/config/reth.toml \
+  --config="$DATADIR/reth.toml" \
   --chain="$OP_RETH__CHAIN" \
   --datadir="$DATADIR" \
   --storage.v2=true \

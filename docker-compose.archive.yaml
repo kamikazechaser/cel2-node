@@ -3,6 +3,6 @@ services:
     environment:
       NODE_TYPE: archive
     volumes:
-      - ./reth-archive.toml:/config/reth.toml:rw
+      - ./reth-archive.toml:/config/reth.toml:ro
       - ./archive-data:/reth
       - ./archive-proofs:/proofs

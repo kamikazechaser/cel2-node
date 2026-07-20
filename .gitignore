@@ -1,7 +1,10 @@
+.env
 shared/
 data/
 proofs/
 archive-data/
 archive-proofs/
 eigenda-data/
+caddy/data/
+caddy/config/
 metrics/otel-collector-config.yaml
