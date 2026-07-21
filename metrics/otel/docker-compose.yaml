@@ -1,7 +1,14 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
 services:
   otel-collector:
     image: otel/opentelemetry-collector-contrib:latest
     restart: unless-stopped
+    logging: *default-logging
     volumes:
       - ./otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
     networks:

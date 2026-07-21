@@ -1,13 +1,21 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
 services:
   otel-collector:
     image: victoriametrics/vmagent:v1.118.0
     restart: unless-stopped
+    logging: *default-logging
     volumes:
       - vmagentdata:/vmagentdata
       - ./vmagent.yaml:/etc/vmagent.yaml
     command:
       - --promscrape.config=/etc/vmagent.yaml
       - --remoteWrite.url=http://victoriametrics:8428/api/v1/write
+      - --remoteWrite.tmpDataPath=/vmagentdata
     networks:
       - cel2
 

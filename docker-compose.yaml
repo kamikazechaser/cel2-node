@@ -1,9 +1,16 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "3"
+
 services:
   op-reth:
     image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-reth:celo-v1.0.0
     restart: unless-stopped
     stop_grace_period: 5m
-    entrypoint: /start-op-reth.sh
+    entrypoint: ["/bin/sh", "/start-op-reth.sh"]
+    logging: *default-logging
     env_file: ./op-reth.env
     environment:
       OP_RETH__NAT: extip:${PUBLIC_IP:?Set PUBLIC_IP in .env}
@@ -26,6 +33,7 @@ services:
     image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-node:celo-v2.2.1
     restart: unless-stopped
     stop_grace_period: 5m
+    logging: *default-logging
     env_file: ./op-node.env
     environment:
       OP_NODE_P2P_ADVERTISE_IP: ${PUBLIC_IP:?Set PUBLIC_IP in .env}
@@ -46,6 +54,7 @@ services:
     image: ghcr.io/layr-labs/eigenda-proxy:v2.6.0
     restart: unless-stopped
     stop_grace_period: 5m
+    logging: *default-logging
     env_file: ./eigenda-proxy.env
     volumes:
       - ./eigenda-data:/data
@@ -57,6 +66,7 @@ services:
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
+    logging: *default-logging
     environment:
       RPC_DOMAIN: ${RPC_DOMAIN:?Set RPC_DOMAIN in .env}
       WS_DOMAIN: ${WS_DOMAIN:?Set WS_DOMAIN in .env}

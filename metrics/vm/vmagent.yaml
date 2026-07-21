@@ -1,22 +1,24 @@
 global:
   scrape_interval: 10s
-  external_labels:
-    node: celo-r1
 
 scrape_configs:
   - job_name: op-reth
+    metrics_path: /metrics
     static_configs:
       - targets:
-          - op-reth:9090/metrics
+          - op-reth:9090
   - job_name: op-node
+    metrics_path: /metrics
     static_configs:
       - targets:
-          - op-node:9091/metrics
+          - op-node:9091
   - job_name: eigenda-proxy
+    metrics_path: /metrics
     static_configs:
       - targets:
-          - eigenda-proxy:9092/metrics
+          - eigenda-proxy:9092
   - job_name: op-succinct-challenger
+    metrics_path: /metrics
     static_configs:
       - targets:
-          - op-succinct-challenger:9093/metrics
+          - op-succinct-challenger:9093

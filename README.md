@@ -50,7 +50,7 @@ curl -fsSL https://get.docker.com | bash
 git clone https://github.com/grassrootseconomics/cel2-node.git
 cd cel2-node
 
-chmod +x start-op-reth.sh bootstrap.sh
+chmod +x bootstrap.sh
 ./bootstrap.sh
 cp .env.example .env
 
@@ -93,8 +93,9 @@ docker compose down
 ```
 
 Caddy serves the HTTPS and WebSocket domains configured in the node-local
-`.env`. See `metrics/` for optional collectors; they are not part of the main
-Compose project.
+`.env`. Service logs use bounded rotation (three 50 MB files per container).
+See `metrics/` for optional collectors; they are not part of the main Compose
+project.
 
 ## Archive Node
 
@@ -108,12 +109,16 @@ docker compose \
   -f docker-compose.archive.yaml \
   up -d
 
-docker compose logs -f op-reth
+docker compose \
+  -f docker-compose.yaml \
+  -f docker-compose.archive.yaml \
+  logs -f op-reth
 ```
 
 On an empty `archive-data/` directory, the first start downloads the archive
 snapshot. Do not start this flavour without enough space for the extracted
-snapshot and continued growth.
+snapshot and continued growth. Always include the archive overlay when running
+`up`, `down`, or `--force-recreate` for an archive node.
 
 ## Challenger
 

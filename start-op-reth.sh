@@ -1,6 +1,8 @@
 #!/bin/sh
 set -e
 
+umask 077
+
 DATADIR=/reth
 PROOFS_STORAGE_PATH=/proofs
 
@@ -9,10 +11,11 @@ if [ ! -s "/shared/jwt.txt" ]; then
   mkdir -p /shared
   od -An -N32 -tx1 /dev/urandom | tr -d ' \n' > /shared/jwt.txt
 fi
+chmod 600 /shared/jwt.txt
 
 if [ -d "$DATADIR/geth" ]; then
-  echo "The directory at DATADIR_PATH contains op-geth data, which op-reth cannot use."
-  echo "Point DATADIR_PATH at an empty directory to sync from scratch."
+  echo "The directory at $DATADIR contains op-geth data, which op-reth cannot use."
+  echo "Point the /reth mount at an empty directory to sync from scratch."
   exit 1
 fi
 
@@ -22,8 +25,8 @@ if [ "$OP_RETH__SNAPSHOT" = "true" ] && [ ! -d "$DATADIR/db" ]; then
   celo-reth download --datadir="$DATADIR" --chain="$OP_RETH__CHAIN" "$SNAPSHOT_PRESET"
 fi
 
-if [ -n "$OP_RETH__HISTORICAL_RPC" ] || [ -n "$HISTORICAL_RPC_DATADIR_PATH" ] ; then
-  export EXTENDED_ARG="${EXTENDED_ARG:-} --rollup.historicalrpc=${OP_RETH__HISTORICAL_RPC:-http://historical-rpc-node:8545}"
+if [ -n "$OP_RETH__HISTORICAL_RPC" ]; then
+  export EXTENDED_ARG="${EXTENDED_ARG:-} --rollup.historicalrpc=$OP_RETH__HISTORICAL_RPC"
 fi
 
 if [ -n "$OP_RETH__TRUSTED_PEERS" ]; then
@@ -92,4 +95,4 @@ exec celo-reth node \
   --txpool.nolocals \
   --rpc.txfeecap=0 \
   -vvv \
-  $EXTENDED_ARG $@
+  $EXTENDED_ARG "$@"
