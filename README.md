@@ -152,6 +152,14 @@ docker compose \
   logs -f op-succinct-challenger
 ```
 
+The challenger pairs `L2_RPC` with the local op-node (`L2_NODE_RPC`), which
+runs with SafeDB at `shared/safedb`. SafeDB history must cover the whole
+challenge window. It is not backfilled and an execution-layer sync can clear
+it, so games older than the history go unchallenged until coverage builds up.
+
+When upgrading, pull this repository before pulling images, then recreate
+op-node and the challenger.
+
 The challenger metrics endpoint is bound to `127.0.0.1:9093`.
 
 ## License

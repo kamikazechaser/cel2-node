@@ -6,7 +6,7 @@ x-logging: &default-logging
 
 services:
   op-reth:
-    image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-reth:celo-v1.0.0
+    image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-reth:celo-v1.0.10
     restart: unless-stopped
     stop_grace_period: 5m
     entrypoint: ["/bin/sh", "/start-op-reth.sh"]
@@ -30,7 +30,7 @@ services:
     networks:
       - cel2
   op-node:
-    image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-node:celo-v2.2.1
+    image: us-west1-docker.pkg.dev/devopsre/celo-blockchain-public/op-node:celo-v2.2.4
     restart: unless-stopped
     stop_grace_period: 5m
     logging: *default-logging
