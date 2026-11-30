@@ -15,6 +15,9 @@ services:
       - "127.0.0.1:9093:9093"
     networks:
       - cel2
+    depends_on:
+      op-node:
+        condition: service_started
 
 networks:
   cel2:
